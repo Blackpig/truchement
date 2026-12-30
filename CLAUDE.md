@@ -4,7 +4,7 @@ Translatable fields for Filament v5, at any depth: flat columns, repeaters, nest
 
 - Packagist: `blackpig-creatif/truchement`
 - Namespace: `BlackpigCreatif\Truchement\`
-- Repo: `github.com/Blackpig/truchement` (private until first release)
+- Repo: `github.com/Blackpig/truchement`
 
 ## Start here
 

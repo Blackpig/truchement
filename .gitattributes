@@ -25,4 +25,7 @@
 /psalm.xml.dist         export-ignore
 /tailwind.config.js     export-ignore
 /testbench.yaml         export-ignore
+/testbench.yaml.dist    export-ignore
+/CLAUDE.md              export-ignore
+/PLANNING.md            export-ignore
 /UPGRADING.md           export-ignore
