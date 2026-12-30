@@ -2,7 +2,7 @@
 
 All notable changes to `blackpig-creatif/truchement` will be documented in this file.
 
-## Unreleased
+## v1.0.0 - 2026-12-30
 
 - `AsLocalised` cast (spatie-compatible flat JSON) and `AsLocalised::structure()` for repeater and builder data.
 - `Localised` value object with configurable fallback to the default locale.
