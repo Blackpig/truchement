@@ -158,12 +158,9 @@ Page::query()->orderByLocalised('title', 'desc', locale: 'fr')->get();
 
 Both default to the current locale and fall back to the default locale when `fallback` is on. On MySQL and MariaDB they match case- and accent-insensitively using the configured collation.
 
-## Migrating from spatie/laravel-translatable
+## Migrating from spatie/laravel-translatable or lara-zeus
 
-1. Remove `HasTranslations` and the `$translatable` property.
-2. Cast each attribute with `AsLocalised::class`.
-3. Replace `getTranslation('title', 'fr', false)` with `$model->title->in('fr', fallback: false)`.
-4. Replace lara-zeus resource concerns and `LocaleSwitcher` actions with `->localised()` and `PageLocaleSwitcher`.
+Flat columns need no data migration. The code does need changes, because a translated attribute becomes a `Localised` object: `if ($page->title)` is always true, for example. [UPGRADING.md](UPGRADING.md) goes through models, reads, forms, queries, tests and running both packages side by side.
 
 Truchement throws if a field is localised on an attribute that still uses `HasTranslations`, because spatie would hydrate a single locale and the others would be lost on save. Both packages can stay installed side by side for other models.
 
