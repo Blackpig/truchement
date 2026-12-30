@@ -1,0 +1,41 @@
+# Serves the test panel for browser checks: vendor/bin/testbench serve, then /admin/login
+# (claude@blackpig.eu / password). Tests don't read this file; their config is in phpunit.xml.dist.
+laravel: '@testbench'
+
+env:
+  - APP_KEY=base64:YWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWE=
+  - APP_DEBUG=true
+  - DB_CONNECTION=mysql
+  - DB_HOST=127.0.0.1
+  - DB_DATABASE=truchement_workbench
+  - DB_USERNAME=root
+  - DB_PASSWORD=
+  - SESSION_DRIVER=file
+  - CACHE_STORE=file
+
+providers:
+  - Filament\FilamentServiceProvider
+  - BlackpigCreatif\Truchement\TruchementServiceProvider
+  - BlackpigCreatif\Truchement\Tests\Fixtures\Filament\AdminPanelProvider
+  - BlackpigCreatif\Truchement\Tests\Fixtures\WorkbenchServiceProvider
+
+migrations:
+  - tests/Fixtures/migrations
+
+seeders:
+  - BlackpigCreatif\Truchement\Tests\Fixtures\WorkbenchSeeder
+
+workbench:
+  start: '/admin'
+  install: false
+  discovers:
+    web: false
+    api: false
+    commands: false
+    components: false
+    factories: false
+    views: false
+  build:
+    - asset-publish
+    - db-wipe
+    - migrate-fresh
